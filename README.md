@@ -64,7 +64,6 @@ RKDevTool should then say **Found One LOADER Device**.
 
 ```
 docs/                     Rockchip internals and lessons learned (start here if you're porting)
-dashboards/               Home Assistant tablet dashboard, movie-room dashboard, Plex "Now Showing" poster
 tools/                    Python tools: RKFW/RKAF unpack, KRNL wrap/verify, boot.img, sparse→raw, cpio edit, ...
 rk3188-tablet-10in/       10" tablet kit (Android 5.1.1)
 rk3188-wallboard-32in/    32" wallboard kit (Android 5.1.1)
