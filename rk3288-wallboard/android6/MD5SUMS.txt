@@ -1,0 +1,4 @@
+36f111c518edd738aa6776151f70a5ec  boot_krnl.img
+f4f35d60b3cc18aaa6d8d92f0cd3708a  misc_clear.img
+42c26b557927abde63da9511605ea977  system.img
+5d7caab0ecb4b2a66f680171834bed3f  parameter_m6.txt

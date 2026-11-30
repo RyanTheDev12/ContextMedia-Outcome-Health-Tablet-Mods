@@ -1,0 +1,12 @@
+[Unit]
+Description=Grow root filesystem to fill the wallboard eMMC (once)
+ConditionPathExists=!/var/lib/cmkit-resized
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/resize2fs /dev/mmcblk0p1
+ExecStartPost=/usr/bin/touch /var/lib/cmkit-resized
+
+[Install]
+WantedBy=multi-user.target

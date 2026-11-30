@@ -1,0 +1,16 @@
+Kernel: TinkerBoard-Android/rockchip-android-rk-kernel tag 14.4.0.14 (Linux 4.4.112), rockchip_defconfig plus:
+ - arch/arm/include/asm/uaccess.h __put_user_check: "register const typeof(*(p)) __r2" -> non-const (GCC 8 .err fix, as mainline)
+ - scripts/Kbuild.include make-cmd: '#' escaping via $(pound) (GNU make 4.3 fix, upstream 9564a8cf422d)
+ - built with CC=arm-linux-gnueabihf-gcc (bypasses python2 scripts/gcc-wrapper.py), HOSTCFLAGS=-fcommon
+ - config: KERNEL_GZIP, ARM_APPENDED_DTB (no ATAG compat), CMDLINE_FORCE (Android cmdline + wallboard mtdparts),
+   INITRAMFS_SOURCE = Tinker 14.4.0.14 ramdisk with new fstabs + ro.secure=0/ro.adb.secure=0,
+   AP6XXX=y (RTL8723BS / RTL_WIRELESS_SOLUTION off), DRM_PANEL_SIMPLE, GS_MXC6225, HYM8563, ACT8865, FAN53555
+
+Fixes needed for the stock 2014 loader (no trust/OP-TEE firmware), found with backlight-flash checkpoints:
+ - arch/arm/mach-rockchip/rockchip.c rockchip_timer_init(): start timer7 (0xff810000+0x20) as mainline does;
+   without it the arch timer never counts -> first timed sleep (spawn_ksoftirqd) hangs forever.
+ - CONFIG_FIQ_DEBUGGER / FIQ_DEBUGGER_TRUST_ZONE off and no fiq-debugger DT node (its probe makes SMC calls);
+   console on ttyS2 (uart2) instead of ttyFIQ0.
+ - CONFIG_TEE_SUPPORT off (OP-TEE armtz driver makes SMC calls when tee-supplicant opens it).
+ - No psci node / cpus use rockchip,rk3066-smp.
+ - Cmdline adds androidboot.serialno=CMKWAL106A7; ramdisk default.prop adds service.adb.tcp.port=5555.

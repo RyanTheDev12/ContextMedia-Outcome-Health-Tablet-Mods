@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- cmkit: Rockchip hardware codecs disabled (the Android 6 VPU libraries do not match this wallboard's kernel
+     driver). Android's software decoders/encoders are used instead. Original kept as media_codecs_rk.xml.bak -->
+<MediaCodecs>
+    <Include href="media_codecs_google_audio.xml" />
+    <Include href="media_codecs_google_video.xml" />
+</MediaCodecs>
