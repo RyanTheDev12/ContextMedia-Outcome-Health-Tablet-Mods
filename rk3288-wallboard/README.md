@@ -8,7 +8,7 @@ Three firmware options. All of them keep the **stock bootloader**: only kernel, 
 |---|---|---|
 | **Android 7.1.2** | [`android7`](android7/README.md) | Recommended. Newest apps, hardware video, sound, Bluetooth. |
 | Android 6.0.1 | [`android6`](android6/README.md) | Auto-rotate. Older. |
-| Debian 13 (Linux 6.18) | [`linux`](linux/README.md) | Desktop or kiosk on a mainline kernel. |
+| Debian 13 (Linux 6.18) | [`linux`](linux/README.md) | Desktop or kiosk on a mainline kernel. (Can Be slow! Not Fully TesteD!) |
 
 [`board/stock_3.10_devicetree.dts.txt`](board/stock_3.10_devicetree.dts.txt) is the decoded stock device tree. Every pin in the custom device trees came from it.
 
